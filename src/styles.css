@@ -142,3 +142,27 @@
     color: var(--color-foreground);
   }
 }
+
+:root {
+  --background: oklch(0.16 0.02 240);
+  --foreground: oklch(0.95 0.01 200);
+  --card: oklch(0.2 0.025 240);
+  --card-foreground: oklch(0.95 0.01 200);
+  --primary: oklch(0.82 0.17 165);
+  --primary-foreground: oklch(0.16 0.02 240);
+  --muted: oklch(0.25 0.025 240);
+  --muted-foreground: oklch(0.68 0.03 220);
+  --border: oklch(0.3 0.03 240);
+  --input: oklch(0.3 0.03 240);
+  --safe: oklch(0.8 0.17 155);
+  --warn: oklch(0.82 0.16 80);
+  --danger: oklch(0.66 0.22 25);
+}
+@theme inline {
+  --color-safe: var(--safe);
+  --color-warn: var(--warn);
+  --color-danger: var(--danger);
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-sans: "Space Grotesk", system-ui, sans-serif;
+}
+body { font-family: var(--font-sans); background-image: radial-gradient(circle at 20% 0%, oklch(0.82 0.17 165 / 0.08), transparent 50%); }
