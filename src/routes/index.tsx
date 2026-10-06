@@ -58,7 +58,7 @@ const W: Features = {
   "URL shortener": 1.4, "Punycode": 2.2,
 };
 const BIAS = -3.4;
-const predict = (f: Features) => 1 / (1 + Math.exp(-(BIAS + Object.keys(W).reduce((a, k) => a + W[k] * f[k], 0))));
+const predict = (f: Features) => 1 / (1 + Math.exp(-(BIAS + Object.keys(W).reduce((a, k) => a + (W[k] ?? 0) * (f[k] ?? 0), 0))));
 const label = (p: number) => (p < 0.35 ? "SAFE" : p < 0.65 ? "SUSPICIOUS" : "PHISHING");
 const tone = { SAFE: "text-safe border-safe", SUSPICIOUS: "text-warn border-warn", PHISHING: "text-danger border-danger" } as const;
 const bar = { SAFE: "bg-safe", SUSPICIOUS: "bg-warn", PHISHING: "bg-danger" } as const;
@@ -135,7 +135,7 @@ function Index() {
               {Object.entries(current.f).map(([k, v]) => (
                 <div key={k} className="flex justify-between border-b border-border/50 py-1">
                   <span className="text-muted-foreground">{k}</span>
-                  <span className={W[k] * v > 0.5 ? "text-danger" : W[k] * v < 0 ? "text-safe" : ""}>{v}</span>
+                  <span className={(W[k] ?? 0) * v > 0.5 ? "text-danger" : (W[k] ?? 0) * v < 0 ? "text-safe" : ""}>{v}</span>
                 </div>
               ))}
             </div>
